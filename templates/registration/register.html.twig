@@ -1,0 +1,17 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Registrieren{% endblock %}
+
+{% block body %}
+    <h1>Registrieren</h1>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword, {label: "Passwort"}) }}
+        {{ form_row(registrationForm.agreeTerms, {label: "Ich stimme den Nutzungsbedingungen zu."}) }}
+
+        <button type="submit" class="btn bg-primary text-white">Registrieren</button>
+    {{ form_end(registrationForm) }}
+{% endblock %}

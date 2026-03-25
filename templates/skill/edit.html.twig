@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Skills bearbeiten{% endblock %}
+
+{% block body %}
+    <h1>Skills bearbeiten</h1>
+
+    {{ include('skill/_form.html.twig', {'button_label': 'Updaten'}) }}
+
+    <a href="{{ path('app_skill_index') }}">zurück zur Liste</a>
+
+    {{ include('skill/_delete_form.html.twig') }}
+{% endblock %}

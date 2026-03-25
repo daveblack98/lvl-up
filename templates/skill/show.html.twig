@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Skill{% endblock %}
+
+{% block body %}
+    <h1>Skill</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Skill</th>
+                <td>{{ skill.skill }}</td>
+            </tr>
+            <tr>
+                <th>Beschreibung</th>
+                <td>{{ skill.description }}</td>
+            </tr>
+            <tr>
+                <th>Zielstunden</th>
+                <td>{{ skill.goalHours }}</td>
+            </tr>
+            <tr>
+                <th>Aktiv</th>
+                <td>{{ skill.isActive ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Erstellt am</th>
+                <td>{{ skill.createdAt|date("d.m.Y") }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_skill_index') }}">zurück zur Liste</a>
+
+    <a href="{{ path('app_skill_edit', {'id': skill.id}) }}">Bearbeiten</a>
+
+    {{ include('skill/_delete_form.html.twig') }}
+{% endblock %}

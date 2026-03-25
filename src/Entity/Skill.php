@@ -37,6 +37,12 @@ class Skill
     #[ORM\OneToMany(targetEntity: SkillLog::class, mappedBy: 'skill')]
     private Collection $skillLogs;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
+    #[ORM\Column(options: ['default' => 0])]
+    private ?int $progress = 0;
+
     public function __construct()
     {
         $this->skillLogs = new ArrayCollection();
@@ -133,6 +139,36 @@ class Skill
                 $skillLog->setSkill(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    #[ORM\PrePersist]
+    public function setCreatedAtValue(): void
+    {
+        $this->createdAt = new \DateTimeImmutable();
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getProgress(): int
+    {
+        return $this->progress;
+    }
+
+    public function setProgress(int $progress): static
+    {
+        $this->progress = $progress;
 
         return $this;
     }

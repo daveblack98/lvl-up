@@ -56,7 +56,6 @@ final class SkillController extends AbstractController
     #[Route('/{id}', name: 'app_skill_show', methods: ['GET'])]
     public function show(Skill $skill): Response
     {
-        $skill->setUser();
         return $this->render('skill/show.html.twig', [
             'skill' => $skill,
         ]);
