@@ -1,39 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}SkillLog index{% endblock %}
+{% block title %}SkillLog{% endblock %}
 
 {% block body %}
-    <h1>SkillLog index</h1>
+    <h1>SkillLog</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Duration</th>
-                <th>Content</th>
-                <th>LoggedAt</th>
-                <th>actions</th>
+                <th></th>
+                <th>Zeit investiert (min)</th>
+                <th>Beschreibung</th>
+                <th>Erledigt am</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
         {% for skill_log in skill_logs %}
             <tr>
-                <td>{{ skill_log.id }}</td>
+                <td>{{ loop.index }}</td>
                 <td>{{ skill_log.duration }}</td>
                 <td>{{ skill_log.content }}</td>
-                <td>{{ skill_log.loggedAt ? skill_log.loggedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ skill_log.loggedAt ? skill_log.loggedAt|date('d.m.Y H:i') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_skill_log_show', {'id': skill_log.id}) }}">show</a>
-                    <a href="{{ path('app_skill_log_edit', {'id': skill_log.id}) }}">edit</a>
+                    <a href="{{ path('app_skill_log_show', {'id': skill_log.id}) }}">Details</a>
+                    <a href="{{ path('app_skill_log_edit', {'id': skill_log.id}) }}">Bearbeiten</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="5">Noch kein Fortschritt für diesen Skill, jetzt Anfangen!</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_skill_log_new') }}">Create new</a>
+    <a href="{{ path('app_skill_log_new') }}">Neu erstellen</a>
 {% endblock %}
