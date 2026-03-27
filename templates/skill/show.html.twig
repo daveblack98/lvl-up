@@ -20,6 +20,10 @@
                 <td>{{ skill.goalHours }}</td>
             </tr>
             <tr>
+                <th>Fortschritt</th>
+                <td>{{ include("skill/progress_bar.html.twig") }}</td>
+            </tr>
+            <tr>
                 <th>Aktiv</th>
                 <td>{{ skill.isActive ? 'Yes' : 'No' }}</td>
             </tr>

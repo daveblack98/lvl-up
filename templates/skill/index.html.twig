@@ -12,7 +12,8 @@
                 <th>Skill</th>
                 <th>Beschreibung</th>
                 <th>Zielstunden</th>
-                <th>Aktiv</th>
+                <th class="text-center">Fortschritt</th>
+                <th class="text-center">Aktiv</th>
                 <th>Erstellt am</th>
                 <th></th>
             </tr>
@@ -24,7 +25,8 @@
                 <td>{{ skill.skill }}</td>
                 <td>{{ skill.description }}</td>
                 <td>{{ skill.goalHours }}</td>
-                <td>{{ skill.isActive ? 'Ja' : 'Nein' }}</td>
+                <td>{{ include("skill/progress_bar.html.twig", {progress: progressMap[skill.id]}) }}</td>
+                <td class="text-center">{{ skill.isActive ? 'Ja' : 'Nein' }}</td>
                 <td>{{ skill.createdAt|date("d.m.Y") }}</td>
                 <td>
                     <a href="{{ path('app_skill_show', {'id': skill.id}) }}">Details</a>

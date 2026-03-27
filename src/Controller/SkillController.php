@@ -2,8 +2,10 @@
 
 namespace App\Controller;
 
+use App\Domain\Skill\ProgressCalculator;
 use App\Entity\Skill;
 use App\Form\SkillType;
+use App\Repository\SkillLogRepository;
 use App\Repository\SkillRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,18 +18,33 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class SkillController extends AbstractController
 {
     #[Route(name: 'app_skill_index', methods: ['GET'])]
-    public function index(SkillRepository $skillRepository): Response
+    public function index(
+        SkillRepository $skillRepository,
+        SkillLogRepository $skillLogRepository,
+        ProgressCalculator $progressCalculator
+    ): Response
     {
         $user = $this->getUser();
-
         if (!$user) {
             throw $this->createAccessDeniedException('Sie müssen eingeloggt sein.');
         }
 
         $skills = $skillRepository->findBy(['user' => $user]);
 
+        $progressMap = [];
+
+        foreach ($skills as $skill) {
+            $logs = $skillLogRepository->findLogsBySkill($skill);
+
+            $progressMap[$skill->getId()] = $progressCalculator->calculateProgress(
+                $logs,
+                $skill->getGoalHours()
+            );
+        }
+
         return $this->render('skill/index.html.twig', [
             'skills' => $skills,
+            'progressMap' => $progressMap
         ]);
     }
 
@@ -54,10 +71,14 @@ final class SkillController extends AbstractController
 
     #[IsGranted('SKILL_VIEW', subject: 'skill')]
     #[Route('/{id}', name: 'app_skill_show', methods: ['GET'])]
-    public function show(Skill $skill): Response
-    {
+    public function show(
+        Skill $skill,
+        SkillLogRepository $skillLogRepository,
+        ProgressCalculator $progressCalculator
+    ): Response {
         return $this->render('skill/show.html.twig', [
             'skill' => $skill,
+            'progress' => $progressCalculator->calculateProgress($skillLogRepository->findLogsBySkill($skill), $skill->getGoalHours()),
         ]);
     }
 

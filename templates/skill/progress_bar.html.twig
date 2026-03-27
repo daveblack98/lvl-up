@@ -1,0 +1,7 @@
+<div class="progress position-relative" role="progressbar">
+    <div
+        class="progress-bar {{ progress == 100 ? "bg-success" : "bg-primary" }}"
+        style="width: {{ progress }}%"
+    ></div>
+    <div class="position-absolute start-50 fw-bold">{{ progress }}%</div>
+</div>
