@@ -16,12 +16,9 @@ class SkillLogType extends AbstractType
         $builder
             ->add('duration')
             ->add('content')
-            ->add('loggedAt', null, [
-                'widget' => 'single_text',
-            ])
             ->add('skill', EntityType::class, [
                 'class' => Skill::class,
-                'choice_label' => 'id',
+                'choice_label' => 'skill',
             ])
         ;
     }

@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Skill;
 use App\Entity\SkillLog;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -15,21 +16,15 @@ class SkillLogRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, SkillLog::class);
     }
-
-    //    /**
-    //     * @return SkillLog[] Returns an array of SkillLog objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findLogsBySkill(Skill $skill): array
+    {
+        return $this->createQueryBuilder('log')
+            ->andWhere('log.skill = :skill')
+            ->setParameter('skill', $skill)
+            ->getQuery()
+            ->getResult()
+        ;
+    }
 
     //    public function findOneBySomeField($value): ?SkillLog
     //    {
